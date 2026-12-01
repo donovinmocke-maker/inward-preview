@@ -99,3 +99,10 @@ The cart on this site only shows a subtotal. Shipping and tax appear at Shopify 
 - After they are set, the example products disappear. Katie’s products and prices show instead. Checkout opens Shopify’s checkout page.
 - If the shop says it couldn’t load, the domain or the public token is wrong, or the products are not published to the Headless channel.
 - If a warning says a private token was pasted into the site, delete it from `shop-config.js` immediately and paste only the public token.
+
+## Update Nov 30, 2026: first categories, no invented prices
+
+- Katie's first merch: **tees, hoodies and hats** (caps and beanies). The shop groups products into Tees, Hoodies and Hats (anchors `shop.html#tees`, `#hoodies`, `#hats`). Once Shopify is connected, a product's group comes from its Shopify **Product type** (or tags, or title): use "T-Shirt"/"Tee", "Hoodie", "Hat"/"Cap"/"Beanie". Anything else shows under "More".
+- Preview listings have **no prices, sizes or colours**. They say "Price at launch" and can't be added to the cart. Real prices come only from Shopify.
+- Preview photos are **interim** (Katie's own phone shots, black-and-white). Swap them after her photo shoot: `python3 brand/tools/make_photos.py` in /workspace/katie-inward (see the comment at the top of that file). Once Shopify is live, product photos come from Shopify instead.
+- The vendor mockups Katie sent (beanies and cap) are reference only and are not used on the site.

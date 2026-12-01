@@ -6,49 +6,45 @@
   "use strict";
 
   var API_VERSION = "2026-10";
-  var CART_KEY = "inward.shop.cart.v1";
+  var CART_KEY = "inward.shop.cart.v2";
   var MAX_QTY = 20;
   var runtime = window.INWARD_SHOP_RUNTIME || { mode: "preview", partial: false, domain: "", token: "" };
   var mode = runtime.mode || "preview";
 
-  var SIZES = ["XS", "S", "M", "L", "XL"];
-  var HOODIE_SIZES = ["S", "M", "L", "XL"];
+  /* Katie's first merch (her answer, Nov 30 2026): tees, hoodies and hats (caps and beanies).
+     Preview listings only: NO prices, sizes or colours are invented here. All of that comes from
+     her Shopify store on install day. Photos are INTERIM (her own phone shots, black-and-white
+     treated) until her photo shoot. Swap: brand/tools/make_photos.py */
+  var CATEGORIES = [
+    { key: "tees", label: "Tees", test: /\b(tee|t-?shirt|shirt|tshirt)s?\b/i },
+    { key: "hoodies", label: "Hoodies", test: /\b(hood(ie|y)?|sweatshirt|crew(neck)?)s?\b/i },
+    { key: "hats", label: "Hats", test: /\b(hat|cap|beanie|toque|watch cap)s?\b/i }
+  ];
+  var OTHER = { key: "more", label: "More" };
+
+  function categoryOf(item) {
+    if (item.category) return item.category;
+    var hay = [item.productType || "", (item.tags || []).join(" "), item.title || ""].join(" ");
+    for (var i = 0; i < CATEGORIES.length; i++) {
+      if (CATEGORIES[i].test.test(hay)) return CATEGORIES[i].key;
+    }
+    return OTHER.key;
+  }
+
+  var PREVIEW_NOTE = "Example listing. The real piece, sizes, colours and price appear here when Katie’s shop opens.";
 
   function product(spec) {
-    var options = spec.options || [];
-    var variants = [];
-    function walk(index, chosen) {
-      if (index === options.length) {
-        var snapshot = {};
-        options.forEach(function (opt) { snapshot[opt.name] = chosen[opt.name]; });
-        var colour = snapshot.Colour || "";
-        variants.push({
-          id: "example:" + spec.handle + ":" + options.map(function (opt) { return snapshot[opt.name]; }).join(":"),
-          title: options.map(function (opt) { return snapshot[opt.name]; }).join(" / "),
-          available: true,
-          options: snapshot,
-          price: { amount: spec.price, currencyCode: "USD" },
-          image: (spec.images && (spec.images[colour] || spec.images["*"])) || spec.image,
-          alt: spec.altFor ? spec.altFor(snapshot) : spec.alt
-        });
-        return;
-      }
-      options[index].values.forEach(function (value) {
-        chosen[options[index].name] = value;
-        walk(index + 1, chosen);
-      });
-    }
-    walk(0, {});
     return {
       id: "example:" + spec.handle,
       handle: spec.handle,
       title: spec.title,
-      description: spec.description,
+      description: PREVIEW_NOTE,
       example: true,
+      category: spec.category,
       image: spec.image,
       alt: spec.alt,
-      options: options,
-      variants: variants
+      options: [],
+      variants: []
     };
   }
 
@@ -56,72 +52,30 @@
     product({
       handle: "inward-tee",
       title: "Inward Tee",
-      price: "48.00",
-      image: "assets/img/shop/tee-black.svg",
-      alt: "Example black Inward t-shirt",
-      description: "Heavyweight cotton. A small Inward wordmark, nothing across the back.",
-      options: [
-        { name: "Colour", values: ["Black", "White"] },
-        { name: "Size", values: SIZES }
-      ],
-      images: {
-        Black: "assets/img/shop/tee-black.svg",
-        White: "assets/img/shop/tee-white.svg"
-      },
-      altFor: function (o) { return "Example " + o.Colour.toLowerCase() + " Inward t-shirt"; }
+      category: "tees",
+      image: "assets/img/merch/interim-tee-print.jpg",
+      alt: "Inward tee with the wordmark across the chest, black and white (interim photo)"
     }),
     product({
       handle: "inward-hoodie",
       title: "Inward Hoodie",
-      price: "92.00",
-      image: "assets/img/shop/hoodie-black.svg",
-      alt: "Example black Inward hoodie",
-      description: "For early runs and late episodes. The wordmark sits small, over the heart.",
-      options: [
-        { name: "Colour", values: ["Black", "Grey"] },
-        { name: "Size", values: HOODIE_SIZES }
-      ],
-      images: {
-        Black: "assets/img/shop/hoodie-black.svg",
-        Grey: "assets/img/shop/hoodie-grey.svg"
-      },
-      altFor: function (o) { return "Example " + o.Colour.toLowerCase() + " Inward hoodie"; }
+      category: "hoodies",
+      image: "assets/img/merch/interim-hoodie.jpg",
+      alt: "Inward hoodie with the wordmark across the front, black and white (interim photo)"
     }),
     product({
-      handle: "inward-mug",
-      title: "Inward Mug",
-      price: "28.00",
-      image: "assets/img/shop/mug-black.svg",
-      alt: "Example black Inward mug",
-      description: "A thick stoneware mug for the quiet cup before the day starts.",
-      options: [{ name: "Colour", values: ["Black", "White"] }],
-      images: {
-        Black: "assets/img/shop/mug-black.svg",
-        White: "assets/img/shop/mug-white.svg"
-      },
-      altFor: function (o) { return "Example " + o.Colour.toLowerCase() + " Inward mug"; }
-    }),
-    product({
-      handle: "inward-journal",
-      title: "Inward Journal",
-      price: "32.00",
-      image: "assets/img/shop/journal.svg",
-      alt: "Example black hardcover journal with the Inward wordmark",
-      description: "Plain pages. A hard cover. Somewhere to put the things you don’t say out loud yet."
+      handle: "inward-beanie",
+      title: "Inward Beanie",
+      category: "hats",
+      image: "assets/img/merch/interim-beanie.jpg",
+      alt: "Katie Edmonds outdoors in an Inward beanie, black and white (interim photo)"
     }),
     product({
       handle: "inward-cap",
       title: "Inward Cap",
-      price: "36.00",
+      category: "hats",
       image: "assets/img/shop/cap-black.svg",
-      alt: "Example black Inward cap",
-      description: "A washed cap with a small mark. Shade, and a reminder.",
-      options: [{ name: "Colour", values: ["Black", "White"] }],
-      images: {
-        Black: "assets/img/shop/cap-black.svg",
-        White: "assets/img/shop/cap-white.svg"
-      },
-      altFor: function (o) { return "Example " + o.Colour.toLowerCase() + " Inward cap"; }
+      alt: "Example drawing of an Inward cap (placeholder, no photo yet)"
     })
   ];
 
@@ -221,7 +175,7 @@
   }
 
   function priceLabel(product) {
-    if (!product.variants.length) return "";
+    if (product.example || !product.variants.length) return "Price at launch";
     var currency = product.variants[0].price.currencyCode;
     var min = product.variants[0].price.amount;
     var max = min;
@@ -548,12 +502,32 @@
     if (node) node.textContent = "";
   }
 
-  function renderGrid() {
+  function card(product) {
+    var media = el("span", { class: "ph" });
+    if (product.image) {
+      media.appendChild(el("img", {
+        src: product.image,
+        alt: product.alt || product.title,
+        width: "800",
+        height: "1000",
+        loading: "lazy",
+        decoding: "async"
+      }));
+    }
+    var eyebrow = el("p", { class: "eyebrow muted", text: product.example ? "Example" : "Inward" });
+    var row = el("div", { class: "shop-card-row" },
+      el("h2", { text: product.title }),
+      el("span", { class: "price" + (product.example ? " soon" : ""), text: priceLabel(product) })
+    );
+    return el("a", { class: "shop-card", href: "#" + encodeURIComponent(product.handle) }, media, eyebrow, row);
+  }
+
+  function renderGrid(focusCat) {
     currentHandle = "";
     if (hero) hero.hidden = false;
     if (kicker) {
       kicker.textContent = mode === "preview"
-        ? "Five example pieces"
+        ? "Example listings · prices at launch"
         : (catalog.length === 1 ? "1 piece" : catalog.length + " pieces");
     }
     clear(view);
@@ -564,28 +538,35 @@
       }));
       return;
     }
-    var grid = el("div", { class: "shop-grid" });
-    catalog.forEach(function (product) {
-      var media = el("span", { class: "ph" });
-      if (product.image) {
-        media.appendChild(el("img", {
-          src: product.image,
-          alt: product.alt || product.title,
-          width: "800",
-          height: "1000",
-          loading: "lazy",
-          decoding: "async"
-        }));
-      }
-      var eyebrow = el("p", { class: "eyebrow muted", text: product.example ? "Example" : "Inward" });
-      var row = el("div", { class: "shop-card-row" },
-        el("h2", { text: product.title }),
-        el("span", { class: "price", text: priceLabel(product) })
-      );
-      var card = el("a", { class: "shop-card", href: "#" + encodeURIComponent(product.handle) }, media, eyebrow, row);
-      grid.appendChild(card);
+    var groups = CATEGORIES.concat([OTHER]).map(function (cat) {
+      return { cat: cat, items: catalog.filter(function (p) { return categoryOf(p) === cat.key; }) };
+    }).filter(function (g) { return g.items.length || g.cat !== OTHER; });
+    var nav = el("nav", { class: "shop-cats", "aria-label": "Shop categories" });
+    groups.forEach(function (g) {
+      var link = el("a", { href: "#" + g.cat.key, text: g.cat.label });
+      if (focusCat === g.cat.key) link.setAttribute("aria-current", "true");
+      nav.appendChild(link);
     });
-    view.appendChild(grid);
+    view.appendChild(nav);
+    groups.forEach(function (g) {
+      var sec = el("section", { class: "shop-cat", id: "shop-" + g.cat.key, "aria-labelledby": "shop-h-" + g.cat.key });
+      sec.appendChild(el("div", { class: "shop-cat-h" },
+        el("h2", { id: "shop-h-" + g.cat.key, text: g.cat.label }),
+        el("span", { text: g.items.length ? (g.items.length === 1 ? "1 piece" : g.items.length + " pieces") : "Coming soon" })
+      ));
+      if (g.items.length) {
+        var grid = el("div", { class: "shop-grid" });
+        g.items.forEach(function (product) { grid.appendChild(card(product)); });
+        sec.appendChild(grid);
+      } else {
+        sec.appendChild(el("p", { class: "shop-empty", text: "Nothing here yet." }));
+      }
+      view.appendChild(sec);
+    });
+    if (focusCat) {
+      var target = document.getElementById("shop-" + focusCat);
+      if (target) target.scrollIntoView({ block: "start" });
+    }
   }
 
   function renderMissing() {
@@ -673,7 +654,7 @@
     if (product.example) copy.appendChild(el("p", { class: "eyebrow", text: "Example" }));
     var heading = el("h1", { id: "product-title", tabindex: "-1", text: product.title });
     copy.appendChild(heading);
-    copy.appendChild(el("p", { class: "pdp-price", text: priceLabel(product) }));
+    copy.appendChild(el("p", { class: "pdp-price" + (product.example ? " soon" : ""), text: priceLabel(product) }));
     if (product.description) copy.appendChild(el("p", { class: "desc", text: product.description }));
     visibleOptions(product).forEach(function (opt) {
       if (opt.values.length < 2) {
@@ -693,12 +674,14 @@
       copy.appendChild(field);
     });
     copy.appendChild(el("p", { class: "pdp-chosen" }));
-    var add = el("button", { type: "button", class: "btn solid", "data-add": "true", text: "Add to cart" });
+    var add = product.example
+      ? el("button", { type: "button", class: "btn solid", disabled: true, text: "Opens with the shop" })
+      : el("button", { type: "button", class: "btn solid", "data-add": "true", text: "Add to cart" });
     copy.appendChild(add);
     if (product.example) {
       copy.appendChild(el("p", {
         class: "pdp-note",
-        text: "Example product. Preview only. Nothing is charged from this page."
+        text: "Example listing with an interim photo. Preview only. Nothing can be bought from this page yet."
       }));
     }
     view.appendChild(el("div", { class: "pdp" }, media, copy));
@@ -711,6 +694,11 @@
     try { handle = decodeURIComponent((location.hash || "").replace(/^#/, "")); } catch (err) { handle = ""; }
     if (!handle) {
       renderGrid();
+      return;
+    }
+    var catKeys = CATEGORIES.concat([OTHER]).map(function (c) { return c.key; });
+    if (catKeys.indexOf(handle) !== -1) {
+      renderGrid(handle);
       return;
     }
     var product = findProduct(handle);
@@ -756,6 +744,8 @@
         title: node.title,
         description: node.description || "",
         example: false,
+        productType: node.productType || "",
+        tags: node.tags || [],
         image: (node.featuredImage && node.featuredImage.url) || (variants[0] && variants[0].image) || "",
         alt: (node.featuredImage && node.featuredImage.altText) || node.title || "",
         options: (node.options || []).map(function (opt) { return { name: opt.name, values: (opt.values || []).slice() }; }),
@@ -863,7 +853,7 @@
       return;
     }
     storefront(
-      "query Products { products(first: 50, sortKey: TITLE) { edges { node { id handle title description featuredImage { url altText } options { name values } variants(first: 100) { edges { node { id title availableForSale selectedOptions { name value } price { amount currencyCode } image { url altText } } } } } } } }"
+      "query Products { products(first: 50, sortKey: TITLE) { edges { node { id handle title description productType tags featuredImage { url altText } options { name values } variants(first: 100) { edges { node { id title availableForSale selectedOptions { name value } price { amount currencyCode } image { url altText } } } } } } } }"
     ).then(function (data) {
       catalog = mapProducts(data);
       document.documentElement.classList.add("shop-ready");
