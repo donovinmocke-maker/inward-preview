@@ -106,3 +106,9 @@ The cart on this site only shows a subtotal. Shipping and tax appear at Shopify 
 - Preview listings have **no prices, sizes or colours**. They say "Price at launch" and can't be added to the cart. Real prices come only from Shopify.
 - Preview photos are **interim** (Katie's own phone shots, black-and-white). Swap them after her photo shoot: `python3 brand/tools/make_photos.py` in /workspace/katie-inward (see the comment at the top of that file). Once Shopify is live, product photos come from Shopify instead.
 - The vendor mockups Katie sent (beanies and cap) are reference only and are not used on the site.
+
+## Nov 30, 2026 (evening): interim photos now selective colour
+Donovin asked (pt93u) to keep the photos black-and-white but bring back each item's true colour, since tees, hoodies and hats come in different colours.
+- `assets/img/merch/interim-{tee-print,tee-flat,hoodie,beanie}-color(.jpg|-sm.jpg)`: B&W photo, item in its real colour (teal tee, dusty-blue tee, sage hoodie, Katie's blue-grey beanie; prints and patches as they really look). The plain B&W files were removed from the site; they stay in brand/photos/.
+- Made with a per-photo Segment Anything mask (`brand/tools/make_masks.py`, prompts in `brand/photos/masks/prompts.json`), then hole fill, guided-filter edge, ~1px feather and edge colour decontamination (`brand/tools/make_photos.py`). No CSS filter is involved (the site never had a grayscale filter on these).
+- Still interim: swap after Katie's photo shoot (see the docstrings), or use Shopify's product photos once live.

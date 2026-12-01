@@ -13,8 +13,8 @@
 
   /* Katie's first merch (her answer, Nov 30 2026): tees, hoodies and hats (caps and beanies).
      Preview listings only: NO prices, sizes or colours are invented here. All of that comes from
-     her Shopify store on install day. Photos are INTERIM (her own phone shots, black-and-white
-     treated) until her photo shoot. Swap: brand/tools/make_photos.py */
+     her Shopify store on install day. Photos are INTERIM (her own phone shots: black-and-white, with the item itself in its
+     true colour) until her photo shoot. Swap: brand/tools/make_masks.py + make_photos.py */
   var CATEGORIES = [
     { key: "tees", label: "Tees", test: /\b(tee|t-?shirt|shirt|tshirt)s?\b/i },
     { key: "hoodies", label: "Hoodies", test: /\b(hood(ie|y)?|sweatshirt|crew(neck)?)s?\b/i },
@@ -53,22 +53,22 @@
       handle: "inward-tee",
       title: "Inward Tee",
       category: "tees",
-      image: "assets/img/merch/interim-tee-print.jpg",
-      alt: "Inward tee with the wordmark across the chest, black and white (interim photo)"
+      image: "assets/img/merch/interim-tee-print-color.jpg",
+      alt: "Teal Inward tee with the wordmark across the chest, in colour against a black-and-white photo (interim photo)"
     }),
     product({
       handle: "inward-hoodie",
       title: "Inward Hoodie",
       category: "hoodies",
-      image: "assets/img/merch/interim-hoodie.jpg",
-      alt: "Inward hoodie with the wordmark across the front, black and white (interim photo)"
+      image: "assets/img/merch/interim-hoodie-color.jpg",
+      alt: "Sage-green Inward hoodie with the wordmark across the front, in colour against a black-and-white photo (interim photo)"
     }),
     product({
       handle: "inward-beanie",
       title: "Inward Beanie",
       category: "hats",
-      image: "assets/img/merch/interim-beanie.jpg",
-      alt: "Katie Edmonds outdoors in an Inward beanie, black and white (interim photo)"
+      image: "assets/img/merch/interim-beanie-color.jpg",
+      alt: "Katie Edmonds in a blue-grey Inward beanie, the beanie in colour against a black-and-white photo (interim photo)"
     }),
     product({
       handle: "inward-cap",
