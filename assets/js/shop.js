@@ -53,21 +53,21 @@
       handle: "inward-tee",
       title: "Inward Tee",
       category: "tees",
-      image: "assets/img/merch/interim-tee-print-color.jpg",
+      image: "assets/img/merch/interim-tee-print-rich.jpg",
       alt: "Teal Inward tee with the wordmark across the chest, in colour against a black-and-white photo (interim photo)"
     }),
     product({
       handle: "inward-hoodie",
       title: "Inward Hoodie",
       category: "hoodies",
-      image: "assets/img/merch/interim-hoodie-color.jpg",
+      image: "assets/img/merch/interim-hoodie-rich.jpg",
       alt: "Sage-green Inward hoodie with the wordmark across the front, in colour against a black-and-white photo (interim photo)"
     }),
     product({
       handle: "inward-beanie",
       title: "Inward Beanie",
       category: "hats",
-      image: "assets/img/merch/interim-beanie-color.jpg",
+      image: "assets/img/merch/interim-beanie-rich.jpg",
       alt: "Katie Edmonds in a blue-grey Inward beanie, the beanie in colour against a black-and-white photo (interim photo)"
     }),
     product({

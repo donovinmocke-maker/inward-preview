@@ -112,3 +112,9 @@ Donovin asked (pt93u) to keep the photos black-and-white but bring back each ite
 - `assets/img/merch/interim-{tee-print,tee-flat,hoodie,beanie}-color(.jpg|-sm.jpg)`: B&W photo, item in its real colour (teal tee, dusty-blue tee, sage hoodie, Katie's blue-grey beanie; prints and patches as they really look). The plain B&W files were removed from the site; they stay in brand/photos/.
 - Made with a per-photo Segment Anything mask (`brand/tools/make_masks.py`, prompts in `brand/photos/masks/prompts.json`), then hole fill, guided-filter edge, ~1px feather and edge colour decontamination (`brand/tools/make_photos.py`). No CSS filter is involved (the site never had a grayscale filter on these).
 - Still interim: swap after Katie's photo shoot (see the docstrings), or use Shopify's product photos once live.
+
+## Nov 30, 2026 (8:15 PM ET): richer colour (option A on the site, option B ready)
+Donovin (pt94u): "The color needs to be a lot richer", then "I want them to POP against the black and white."
+- Same masks; inside each item only: chroma raised in Lab/LCh with each pixel's hue kept and stray hue tightened toward the garment's own hue (mean hue moved at most ~3° in A), vibrance, a little local contrast and depth; prints, patches, labels and near-whites protected; gamut fitted by lowering chroma only. B&W surroundings deepened slightly (A 4%, B 8%) so the colour stands out more.
+- Site now uses `assets/img/merch/interim-*-rich(.jpg|-sm.jpg)` = option A. Option B (bolder) is in brand/photos/rich-B/; switch with `sh brand/tools/use_rich_preset.sh B` (and set SITE_PRESET = "B" in make_photos.py), then commit.
+- Comparison: /workspace/katie-inward/screens/nov30-rich/rich-before-after-A-B.jpg
