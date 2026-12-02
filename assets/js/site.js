@@ -18,6 +18,39 @@
   document.querySelectorAll('form[data-preview]').forEach(function(f){
     f.addEventListener('submit',function(e){e.preventDefault();toast(f.dataset.preview||'Preview only — this form is not connected yet.');});
   });
+
+  var WAITLIST='https://upshiftdesk.com/api/signup';
+  document.querySelectorAll('form[data-circle-waitlist]').forEach(function(f){
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var email=((f.querySelector('input[type=email]')||{}).value||'').trim();
+      var hp=(f.querySelector('input[name=website]')||{}).value||'';
+      var btn=f.querySelector('button[type=submit]');
+      var note=f.parentNode.querySelector('[data-circle-note]');
+      function say(m,ok){
+        if(note){note.hidden=false;note.textContent=m;note.classList.toggle('ok',!!ok);}
+        else toast(m);
+      }
+      if(btn) btn.disabled=true;
+      fetch(WAITLIST,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+        type:'circle-waitlist',email:email,website:hp,page:location.pathname,source:'inward-site'
+      })})
+      .then(function(r){return r.json().then(function(d){return {ok:r.ok,d:d};},function(){return {ok:r.ok,d:{}};});})
+      .then(function(x){
+        if(x.ok && x.d && x.d.ok){
+          f.reset();
+          say('You’re on the list. You’ll be the first to hear when it opens.',true);
+        } else {
+          say((x.d && x.d.error) || 'Something went wrong. Please try again.');
+          if(btn) btn.disabled=false;
+        }
+      })
+      .catch(function(){
+        say('Something went wrong. Please try again.');
+        if(btn) btn.disabled=false;
+      });
+    });
+  });
   document.querySelectorAll('[data-toast]').forEach(function(el){el.addEventListener('click',function(e){e.preventDefault();toast(el.dataset.toast);});});
 
   /* Episode player: one shared audio element, streams from Katie's public podcast feed */

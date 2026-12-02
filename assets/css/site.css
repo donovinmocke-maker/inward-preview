@@ -179,6 +179,16 @@ section{position:relative}
 .nl-form button{background:none;border:0;color:#fff;font:500 11px var(--sans);letter-spacing:.28em;text-transform:uppercase;cursor:pointer;padding:0 6px;white-space:nowrap}
 .form-note{font-size:11px;letter-spacing:.06em;color:#8d8d8d;margin-top:16px}
 
+/* Inward Circle waitlist: a small opens-soon line. No Circle.so branding. */
+.circle-soon{text-align:center;padding:clamp(52px,7vh,80px) 0;border-top:1px solid rgba(255,255,255,.14)}
+.circle-soon h2{font-family:var(--serif);font-weight:300;font-size:clamp(26px,3.2vw,40px);letter-spacing:-.01em;line-height:1.2;margin:0 0 12px;color:#fff}
+.circle-soon > .wrap > p:not(.form-note){color:#b5b5b5;font-weight:300;max-width:420px;margin:0 auto 32px;font-size:16px;line-height:1.6}
+.circle-soon .nl-form{max-width:480px}
+.circle-soon .form-note{margin-top:28px}
+.circle-soon .form-note.ok{color:#d4d4d4}
+.circle-soon button:disabled{opacity:.4;cursor:default}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
 /* Footer */
 .ftr{background:var(--ink);color:var(--paper);padding:clamp(80px,12vh,140px) 0 40px;border-top:1px solid rgba(255,255,255,.12)}
 .ftr-top{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:var(--pad);padding-bottom:80px}
