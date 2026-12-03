@@ -478,3 +478,58 @@ body.cart-open{overflow:hidden}
   .merch-tile .lbl{font-size:10px;letter-spacing:.2em;margin-top:10px}
 
 }
+
+
+/* Speaking page only: show Katie's full uncropped portrait */
+.phero.speaking-hero{padding:0;border:0}
+.speaking-hero-inner{
+  display:grid;
+  grid-template-columns:minmax(260px,1fr) auto;
+  gap:clamp(28px,4vw,72px);
+  align-items:end;
+  min-height:100vh;
+  min-height:100svh;
+  padding-top:84px;
+  padding-bottom:clamp(28px,4vh,48px);
+  box-sizing:border-box;
+}
+.speaking-hero-copy{
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  gap:28px;
+  max-width:560px;
+  padding-bottom:clamp(4px,1vh,16px);
+}
+.speaking-hero h1{font-size:clamp(56px,7.2vw,120px)}
+.speaking-hero-photo{margin:0;justify-self:end;max-width:100%}
+.speaking-hero-photo.img-rv{overflow:hidden}
+.speaking-hero-photo.img-rv img{
+  width:auto;
+  height:auto;
+  max-width:100%;
+  max-height:calc(100vh - 132px);
+  max-height:calc(100svh - 132px);
+  object-fit:contain;
+  object-position:center bottom;
+  transform:none;
+}
+@media (max-width:900px){
+  .speaking-hero-inner{
+    grid-template-columns:1fr;
+    min-height:0;
+    gap:0;
+    padding:70px 0 0;
+  }
+  .speaking-hero-copy{
+    max-width:none;
+    padding:clamp(40px,8vh,72px) var(--pad) clamp(32px,5vh,48px);
+  }
+  .speaking-hero-photo{width:100%;justify-self:stretch}
+  .speaking-hero-photo.img-rv img{
+    width:100%;
+    height:auto;
+    max-height:none;
+    object-fit:contain;
+  }
+}
