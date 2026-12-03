@@ -19,6 +19,34 @@
     f.addEventListener('submit',function(e){e.preventDefault();toast(f.dataset.preview||'Preview only — this form is not connected yet.');});
   });
 
+  /* Coaching and speaking enquiry forms: sent to Katie's Desk. Real success and error messages only. */
+  var ENQUIRY='https://inward.upshiftdesk.com/api/site/enquiry';
+  document.querySelectorAll('form[data-enquiry]').forEach(function(f){
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var note=f.querySelector('[data-form-note]'),btn=f.querySelector('button[type=submit]');
+      var label=btn?btn.innerHTML:'';
+      function say(m,cls){ if(note){note.textContent=m;note.className=cls||'';}else toast(m); }
+      var body={form:f.getAttribute('data-enquiry')};
+      Array.prototype.forEach.call(f.elements,function(el){
+        if(!el.name) return;
+        body[el.name]=(el.type==='checkbox')?el.checked:el.value;
+      });
+      if(btn){btn.disabled=true;btn.textContent='Sending…';}
+      say('Sending…','');
+      fetch(ENQUIRY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+      .then(function(r){return r.json().then(function(d){return {ok:r.ok,d:d};},function(){return {ok:false,d:{}};});})
+      .then(function(x){
+        if(x.ok && x.d && x.d.ok){ f.reset(); say(x.d.message||'Thank you. Your message has been sent.','ok'); if(btn){btn.innerHTML=label;} if(btn){btn.disabled=true;setTimeout(function(){btn.disabled=false;},8000);} }
+        else { say((x.d&&x.d.error)||'Something went wrong. Please try again.','err'); if(btn){btn.disabled=false;btn.innerHTML=label;} }
+      })
+      .catch(function(){
+        say('We couldn’t send that just now. Please check your connection and try again.','err');
+        if(btn){btn.disabled=false;btn.innerHTML=label;}
+      });
+    });
+  });
+
   var WAITLIST='https://upshiftdesk.com/api/signup';
   document.querySelectorAll('form[data-circle-waitlist]').forEach(function(f){
     f.addEventListener('submit',function(e){

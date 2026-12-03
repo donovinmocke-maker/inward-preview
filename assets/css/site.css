@@ -63,8 +63,6 @@ p{margin:0 0 1.1em}
 .mnav .mfoot{margin-top:48px;display:flex;flex-wrap:wrap;gap:28px;font-size:11px;letter-spacing:.26em;text-transform:uppercase;opacity:.7}
 .mnav .mfoot a{font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:.26em;line-height:1.4;display:inline-flex}
 
-/* Preview ribbon */
-.ribbon{position:fixed;left:16px;bottom:16px;z-index:60;background:var(--ink);color:#fff;font-size:10px;letter-spacing:.22em;text-transform:uppercase;padding:9px 14px;border:1px solid rgba(255,255,255,.25);font-weight:500;pointer-events:none}
 
 /* Hero */
 .hero{position:relative;min-height:100vh;min-height:100svh;background:var(--ink);color:var(--paper);display:grid;grid-template-columns:1.05fr 1fr;overflow:hidden}
@@ -177,6 +175,7 @@ section{position:relative}
 .nl-form input::placeholder{color:#8d8d8d}
 .nl-form input:focus{outline:none}
 .nl-form button{background:none;border:0;color:#fff;font:500 11px var(--sans);letter-spacing:.28em;text-transform:uppercase;cursor:pointer;padding:0 6px;white-space:nowrap}
+.nl-soon{max-width:620px;margin:34px auto 0;padding-top:20px;border-top:1px solid rgba(255,255,255,.5);font:500 11px var(--sans);letter-spacing:.28em;text-transform:uppercase;color:#d4d4d4}
 .form-note{font-size:11px;letter-spacing:.06em;color:#8d8d8d;margin-top:16px}
 
 /* Inward Circle waitlist: a small opens-soon line. No Circle.so branding. */
@@ -251,6 +250,9 @@ section{position:relative}
 .f input:focus,.f select:focus,.f textarea:focus{outline:none;border-bottom-color:var(--ink)}
 .f select{background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 12px) 22px,calc(100% - 7px) 22px;background-size:5px 5px;background-repeat:no-repeat}
 .form .note{grid-column:1/-1;font-size:12px;color:var(--g3);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.form .note [data-form-note].ok{color:var(--ink,#000)}
+.form .note [data-form-note].err{color:#8a1c1c}
+.form .note button:disabled{opacity:.5;cursor:default}
 .privacy{display:flex;gap:14px;align-items:flex-start;font-size:13px;color:var(--g4);grid-column:1/-1}
 .privacy input{width:16px;height:16px;margin-top:3px;accent-color:#000}
 .toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,30px);background:var(--ink);color:#fff;padding:16px 24px;font-size:13px;letter-spacing:.04em;opacity:0;transition:.5s var(--ease);z-index:80;pointer-events:none;max-width:90vw;text-align:center}
@@ -327,7 +329,6 @@ section{position:relative}
   .topic .k{display:none}
   .form{grid-template-columns:1fr}
   .btn{padding:16px 22px}
-  .ribbon{left:10px;bottom:10px;font-size:9px;padding:7px 10px}
   .marquee{margin:50px 0}
   .ftr-bot{flex-direction:column}
 }
